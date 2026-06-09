@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galactic Living — Premium PG Homes in Ahmedabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f5f0;
+  --red: #e8191a;
+  --red-dark: #b01213;
+  --gray-900: #111111;
+  --gray-800: #1a1a1a;
+  --gray-700: #2a2a2a;
+  --gray-400: #888;
+  --gray-200: #ddd;
+  --font-display: 'Bebas Neue', cursive;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform 0.1s;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: all 0.15s ease;
+  opacity: 0.6;
+}
+body:hover #cursor { transform: scale(1); }
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 99999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  color: var(--white);
+  letter-spacing: 4px;
+}
+.loader-logo span { color: var(--red); }
+.loader-bar {
+  width: 200px; height: 2px;
+  background: var(--gray-700);
+  position: relative; overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: var(--red);
+  animation: loadBar 1.8s ease forwards;
+}
+@keyframes loadBar { to { left: 0; } }
+.loader-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-400);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 40px;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+nav.light {
+  background: rgba(245,245,240,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+nav.light .nav-logo { color: var(--black); }
+nav.light .nav-logo span { color: var(--red); }
+nav.light .nav-links a { color: var(--black); }
+nav.light .nav-call { color: var(--black); border-color: rgba(0,0,0,0.2); }
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 2px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.nav-logo span { color: var(--red); }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-icon svg { width: 20px; height: 20px; fill: white; }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--red);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+nav.light .nav-links a:hover, nav.light .nav-links a.active { color: var(--black); }
+.nav-actions { display: flex; gap: 16px; align-items: center; }
+.nav-call {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-call:hover { border-color: var(--red); color: var(--red); }
+.btn-book {
+  background: var(--red);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.3px;
+}
+.btn-book:hover { background: var(--red-dark); transform: translateY(-1px); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+nav.light .hamburger span { background: var(--black); }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 32px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--red); }
+.mobile-close {
+  position: absolute; top: 24px; right: 40px;
+  font-size: 36px; color: var(--white);
+  cursor: pointer; background: none; border: none;
+  font-family: var(--font-display);
+}
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--red);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,25,26,0.35); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+.btn-outline-dark {
+  background: transparent;
+  color: var(--black);
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-outline-dark:hover { border-color: var(--black); background: rgba(0,0,0,0.05); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.section-title.light { color: var(--white); }
+
+/* ══════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex; align-items: flex-end;
+  padding-bottom: 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  z-index: 0;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.45;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.2) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 120px);
+  line-height: 0.92;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.hero-title em {
+  color: var(--red);
+  font-style: normal;
+}
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 30px; right: 60px;
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.4);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero-scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+/* Amenities bar */
+.amenities-bar {
+  background: var(--black);
+  padding: 0 60px;
+  overflow: hidden;
+}
+.amenities-inner {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.amenity-item {
+  flex: 1;
+  display: flex; align-items: center; gap: 14px;
+  padding: 28px 0;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.3s;
+  padding-left: 32px;
+}
+.amenity-item:last-child { border-right: none; }
+.amenity-item:hover { background: rgba(232,25,26,0.06); }
+.amenity-icon {
+  width: 44px; height: 44px;
+  background: rgba(232,25,26,0.12);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.amenity-text h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.amenity-text p {
+  font-size: 11px;
+  color: var(--gray-400);
+  font-family: var(--font-mono);
+}
+
+/* Featured properties section */
+.section-properties {
+  padding: 100px 60px;
+  background: var(--white);
+}
+.section-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 50px;
+}
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.prop-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  cursor: pointer;
+}
+.prop-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+  border-color: transparent;
+}
+.prop-img {
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+}
+.prop-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.prop-card:hover .prop-img img { transform: scale(1.06); }
+.prop-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: rgba(232,25,26,0.9);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.prop-rating {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 4px;
+}
+.prop-body { padding: 22px; }
+.prop-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--black);
+}
+.prop-loc {
+  font-size: 12px;
+  color: var(--gray-400);
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+}
+.prop-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.prop-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+.prop-tag.gender-unisex { background: var(--black); color: var(--white); }
+.prop-tag.gender-male { background: #1a3a6b; color: white; }
+.prop-tag.gender-female { background: #6b1a3a; color: white; }
+.prop-tag.room { background: rgba(0,0,0,0.06); color: var(--black); }
+.prop-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 16px;
+}
+.prop-price-label { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; font-family: var(--font-mono); }
+.prop-price { font-size: 22px; font-weight: 800; color: var(--black); }
+.prop-price span { font-size: 12px; font-weight: 400; color: var(--gray-400); }
+
+/* Testimonials */
+.section-testimonials {
+  background: var(--black);
+  padding: 100px 60px;
+  overflow: hidden;
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+.testi-card {
+  background: var(--gray-800);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 32px;
+  transition: border-color 0.3s;
+}
+.testi-card:hover { border-color: var(--red); }
+.testi-stars { color: var(--red); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+.testi-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-weight: 300;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; color: white;
+  flex-shrink: 0;
+}
+.testi-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.testi-role { font-size: 11px; color: var(--gray-400); font-family: var(--font-mono); }
+
+/* FAQ */
+.section-faq {
+  padding: 100px 60px;
+  background: var(--white);
+}
+.faq-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+.faq-list { margin-top: 30px; }
+.faq-item {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+  gap: 16px;
+}
+.faq-q:hover { color: var(--red); }
+.faq-q.open { color: var(--red); }
+.faq-icon {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: transform 0.3s;
+}
+.faq-q.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  font-size: 14px;
+  color: var(--gray-400);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding-bottom: 0;
+}
+.faq-a.open { max-height: 200px; padding-bottom: 20px; }
+
+/* Footer */
+footer {
+  background: var(--black);
+  padding: 80px 60px 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 300px;
+}
+.footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+.footer-social {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.footer-social:hover { border-color: var(--red); color: var(--red); }
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
+}
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-contact-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+}
+.footer-contact-icon { color: var(--red); margin-top: 2px; flex-shrink: 0; }
+.footer-cta {
+  background: var(--gray-800);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+.footer-cta h4 { color: var(--white); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.footer-cta p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono);
+}
+
+/* ══════════════════════════════════════
+   PROPERTIES PAGE
+══════════════════════════════════════ */
+.page-hero {
+  background: var(--black);
+  padding: 140px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(232,25,26,0.12) 0%, transparent 60%);
+}
+.page-hero-content { position: relative; z-index: 1; }
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.page-hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.6; }
+
+.props-section { padding: 80px 60px; }
+.props-filter {
+  display: flex; gap: 10px; margin-bottom: 50px; flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 9px 20px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0,0,0,0.12);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--black);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+.props-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ══════════════════════════════════════
+   PROPERTY DETAIL PAGE
+══════════════════════════════════════ */
+.detail-hero {
+  height: 65vh;
+  position: relative;
+  overflow: hidden;
+}
+.detail-hero img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.detail-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+}
+.detail-back {
+  position: absolute; top: 90px; left: 40px;
+  z-index: 2;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 6px;
+  transition: background 0.2s;
+}
+.detail-back:hover { background: rgba(232,25,26,0.7); }
+.detail-title-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  padding: 32px 60px;
+}
+.detail-title-bar h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  color: white;
+  letter-spacing: 2px;
+}
+.detail-title-bar p { color: rgba(255,255,255,0.65); font-size: 15px; margin-top: 6px; }
+.detail-body { padding: 60px; display: grid; grid-template-columns: 1fr 360px; gap: 48px; }
+.detail-main {}
+.detail-sidebar {}
+.detail-section { margin-bottom: 48px; }
+.detail-section h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+.amenities-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.amenity-chip {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--black);
+  font-weight: 500;
+}
+.amenity-chip .icon { font-size: 22px; margin-bottom: 6px; }
+.pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pricing-card {
+  border: 2px solid rgba(0,0,0,0.1);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.pricing-card:hover, .pricing-card.selected {
+  border-color: var(--red);
+  background: rgba(232,25,26,0.04);
+}
+.pricing-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.pricing-card .price { font-size: 28px; font-weight: 800; color: var(--red); }
+.pricing-card .price span { font-size: 14px; font-weight: 400; color: var(--gray-400); }
+.pricing-card p { font-size: 12px; color: var(--gray-400); margin-top: 6px; }
+.reviews-list { display: flex; flex-direction: column; gap: 20px; }
+.review-item {
+  background: rgba(0,0,0,0.03);
+  border-radius: 16px;
+  padding: 20px;
+}
+.review-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.review-name { font-weight: 600; font-size: 14px; }
+.review-stars { color: var(--red); font-size: 12px; }
+.review-text { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+
+.sidebar-card {
+  background: var(--black);
+  border-radius: 20px;
+  padding: 32px;
+  position: sticky; top: 90px;
+}
+.sidebar-card h3 { color: var(--white); font-family: var(--font-display); font-size: 28px; letter-spacing: 1px; margin-bottom: 6px; }
+.sidebar-card .price { color: var(--red); font-size: 32px; font-weight: 800; margin-bottom: 24px; }
+.sidebar-card .price span { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.4); }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; font-family: var(--font-mono); letter-spacing: 1px; }
+.form-group input, .form-group select {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--red); }
+.form-group select option { background: var(--gray-800); }
+
+/* Gallery thumbnails */
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 40px;
+}
+.gallery-thumb {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.gallery-thumb img { width:100%; height:100%; object-fit:cover; transition:transform 0.3s; }
+.gallery-thumb:hover img { transform: scale(1.08); }
+.gallery-thumb::after {
+  content: '🔍';
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-thumb:hover::after { opacity: 1; }
+
+/* Nearby */
+.nearby-list { display: flex; flex-direction: column; gap: 14px; }
+.nearby-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.nearby-item .name { font-weight: 600; }
+.nearby-item .dist { color: var(--gray-400); font-family: var(--font-mono); font-size: 12px; }
+
+/* ══════════════════════════════════════
+   GALLERY PAGE
+══════════════════════════════════════ */
+.gallery-section { padding: 80px 60px; }
+.gallery-masonry {
+  columns: 3;
+  column-gap: 20px;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { color: white; font-size: 14px; font-weight: 600; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 10000;
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; }
+.lightbox-close {
+  position: absolute; top: 24px; right: 24px;
+  color: white; font-size: 32px; cursor: pointer;
+  background: none; border: none;
+  font-family: var(--font-display);
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+/* ══════════════════════════════════════
+   ABOUT PAGE
+══════════════════════════════════════ */
+.about-intro {
+  background: var(--black);
+  padding: 140px 60px 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-intro-img {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 500px;
+}
+.about-intro-img img { width:100%; height:100%; object-fit:cover; }
+.about-mission { padding: 100px 60px; background: var(--white); }
+.mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 50px; }
+.mission-item {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.3s;
+}
+.mission-item:hover { border-color: var(--red); transform: translateY(-4px); }
+.mission-icon { font-size: 32px; margin-bottom: 16px; }
+.mission-item h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.mission-item p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+.stats-section { background: var(--red); padding: 80px 60px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 72px;
+  color: white;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+.stat-label { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 8px; }
+.team-section { padding: 100px 60px; background: var(--white); }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 50px; }
+.team-card {
+  text-align: center;
+  transition: transform 0.3s;
+}
+.team-card:hover { transform: translateY(-6px); }
+.team-avatar {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border: 3px solid rgba(0,0,0,0.06);
+}
+.team-avatar img { width:100%; height:100%; object-fit:cover; }
+.team-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.team-role { font-size: 12px; color: var(--red); font-family: var(--font-mono); letter-spacing: 1px; }
+
+/* ══════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 70px);
+}
+.contact-info {
+  background: var(--black);
+  padding: 100px 60px;
+}
+.contact-form-side {
+  background: var(--white);
+  padding: 100px 60px;
+}
+.contact-item {
+  display: flex; gap: 16px;
+  margin-bottom: 32px;
+}
+.contact-item-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: rgba(232,25,26,0.15);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red);
+  font-size: 20px;
+}
+.contact-item h4 { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; font-family: var(--font-mono); }
+.contact-item p { font-size: 15px; color: rgba(255,255,255,0.85); font-weight: 500; }
+.contact-map {
+  width: 100%;
+  height: 220px;
+  background: var(--gray-800);
+  border-radius: 16px;
+  margin-top: 40px;
+  overflow: hidden;
+  position: relative;
+}
+.contact-map::before {
+  content: '📍 Ahmedabad, Gujarat';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 16px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.contact-form input, .contact-form textarea, .contact-form select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  color: var(--black);
+}
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus {
+  border-color: var(--red);
+}
+.contact-form textarea { height: 120px; }
+
+/* ══════════════════════════════════════
+   BOOK VISIT PAGE
+══════════════════════════════════════ */
+.book-section {
+  min-height: 100vh;
+  background: var(--black);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.book-left {
+  background: var(--red);
+  padding: 100px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.book-left::before {
+  content: 'VISIT';
+  position: absolute; bottom: -30px; right: -20px;
+  font-family: var(--font-display);
+  font-size: 200px;
+  color: rgba(255,255,255,0.08);
+  letter-spacing: -10px;
+  pointer-events: none;
+}
+.book-left h2 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 88px);
+  color: white;
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.book-left p { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 380px; }
+.book-perks { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.book-perk { display: flex; gap: 12px; align-items: center; }
+.book-perk-icon { color: white; font-size: 20px; }
+.book-perk span { color: rgba(255,255,255,0.85); font-size: 14px; }
+.book-right {
+  padding: 100px 60px;
+  display: flex; align-items: center;
+}
+.book-form-wrap { width: 100%; max-width: 480px; }
+.book-form-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.book-form-wrap p { color: rgba(255,255,255,0.4); font-size: 14px; margin-bottom: 36px; }
+.book-form { display: flex; flex-direction: column; gap: 16px; }
+.book-form input, .book-form select, .book-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.book-form input:focus, .book-form select:focus, .book-form textarea:focus { border-color: var(--red); }
+.book-form select option { background: var(--gray-800); }
+.book-form textarea { height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  color: var(--white);
+}
+.success-msg .tick { font-size: 64px; margin-bottom: 16px; }
+.success-msg h3 { font-family: var(--font-display); font-size: 36px; letter-spacing: 2px; margin-bottom: 12px; }
+.success-msg p { color: rgba(255,255,255,0.5); }
+
+/* WhatsApp */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  z-index: 500;
+  transition: all 0.3s;
+  animation: float 3s ease-in-out infinite;
+}
+.whatsapp-btn:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 16px 40px rgba(37,211,102,0.5); }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .properties-grid, .props-full-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .amenities-inner { flex-wrap: wrap; }
+  .amenity-item { flex: 0 0 50%; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .detail-body { grid-template-columns: 1fr; }
+  .detail-sidebar { order: -1; }
+  .sidebar-card { position: static; }
+}
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links, .nav-call { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { padding: 0 24px; }
+  .hero-scroll { right: 24px; }
+  .section-properties, .amenities-bar, .section-testimonials, .section-faq,
+  footer, .props-section, .gallery-section, .contact-info, .contact-form-side,
+  .about-intro, .about-mission, .stats-section, .team-section { padding-left: 24px; padding-right: 24px; }
+  .page-hero { padding: 120px 24px 60px; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .book-section { grid-template-columns: 1fr; }
+  .book-left { padding: 80px 24px; }
+  .book-right { padding: 60px 24px; }
+  .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+  .about-intro { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .mission-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .detail-title-bar { padding: 24px; }
+  .detail-body { padding: 24px; }
+  .gallery-masonry { columns: 2; }
+  .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-cards { grid-template-columns: 1fr; }
+  .gallery-thumbs { grid-template-columns: repeat(3, 1fr); }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+@media (max-width: 580px) {
+  .properties-grid, .props-full-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 52px; }
+  .gallery-masonry { columns: 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">GALACTIC<span>LIVING</span></div>
+  <div class="loader-bar"></div>
+  <div class="loader-text">Loading premium spaces...</div>
+</div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="navigate('home')">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    GALACTIC <span>LIVING</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="navigate('home')" data-page="home">Home</a></li>
+    <li><a onclick="navigate('properties')" data-page="properties">Properties</a></li>
+    <li><a onclick="navigate('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a onclick="navigate('about')" data-page="about">About</a></li>
+    <li><a onclick="navigate('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-call" title="+91 99999 99999">📞</div>
+    <button class="btn-book" onclick="navigate('book')">Book Visit</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a onclick="navigate('home');toggleMenu()">HOME</a>
+  <a onclick="navigate('properties');toggleMenu()">PROPERTIES</a>
+  <a onclick="navigate('gallery');toggleMenu()">GALLERY</a>
+  <a onclick="navigate('about');toggleMenu()">ABOUT</a>
+  <a onclick="navigate('contact');toggleMenu()">CONTACT</a>
+  <a onclick="navigate('book');toggleMenu()">BOOK VISIT</a>
+</div>
+
+<!-- WhatsApp -->
+<div class="whatsapp-btn" onclick="window.open('https://wa.me/919999999999','_blank')">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Premium PG homes in Ahmedabad</div>
+      <h1 class="hero-title">Move into a<br><em>smarter kind</em><br>of hostel life.</h1>
+      <p class="hero-sub">Fully managed luxury PG living with chef-led meals, hotel-grade housekeeping, smart security, fast WiFi, and rooms built for real student and professional life.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('book')">Book Visit →</button>
+        <button class="btn-outline" onclick="navigate('properties')">Explore Rooms ›</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- Amenities bar -->
+  <div class="amenities-bar">
+    <div class="amenities-inner">
+      <div class="amenity-item">
+        <div class="amenity-icon">🍽️</div>
+        <div class="amenity-text"><h4>Chef-Led Meals</h4><p>3× daily, curated menu</p></div>
+      </div>
+      <div class="amenity-item">
+        <div class="amenity-icon">⚡</div>
+        <div class="amenity-text"><h4>Fast WiFi</h4><p>1Gbps fibre broadband</p></div>
+      </div>
+      <div class="amenity-item">
+        <div class="amenity-icon">🔒</div>
+        <div class="amenity-text"><h4>Smart Security</h4><p>24/7 CCTV & biometrics</p></div>
+      </div>
+      <div class="amenity-item">
+        <div class="amenity-icon">🧹</div>
+        <div class="amenity-text"><h4>Housekeeping</h4><p>Hotel-grade, daily</p></div>
+      </div>
+      <div class="amenity-item">
+        <div class="amenity-icon">🧊</div>
+        <div class="amenity-text"><h4>AC Rooms</h4><p>Climate controlled</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Properties -->
+  <section class="section-properties">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-label">Our Properties</div>
+        <h2 class="section-title">Premium properties<br>designed for everyday ease.</h2>
+      </div>
+      <a class="btn-outline-dark" onclick="navigate('properties')">View all properties →</a>
+    </div>
+    <div class="properties-grid">
+      <div class="prop-card" data-aos="fade-up" data-aos-delay="0" onclick="showDetail(0)">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Alpha House">
+          <div class="prop-badge">Preferred by residents</div>
+          <div class="prop-rating">⭐ 4.9</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">Galactic Alpha House</div>
+          <div class="prop-loc">📍 Navrangpura, Ahmedabad</div>
+          <div class="prop-tags">
+            <span class="prop-tag gender-unisex">Unisex</span>
+            <span class="prop-tag room">Single</span>
+            <span class="prop-tag room">Double</span>
+            <span class="prop-tag room">Triple</span>
+          </div>
+          <div class="prop-footer">
+            <div>
+              <div class="prop-price-label">Starts from</div>
+              <div class="prop-price">₹14,999<span>/mo</span></div>
+            </div>
+            <button class="btn-primary" style="padding:10px 18px;font-size:13px">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card" data-aos="fade-up" data-aos-delay="100" onclick="showDetail(1)">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&q=80" alt="Orion House">
+          <div class="prop-badge">Preferred by residents</div>
+          <div class="prop-rating">⭐ 4.8</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">Galactic Orion House</div>
+          <div class="prop-loc">📍 Gota, Ahmedabad</div>
+          <div class="prop-tags">
+            <span class="prop-tag gender-male">Male</span>
+            <span class="prop-tag room">Double</span>
+            <span class="prop-tag room">Triple</span>
+            <span class="prop-tag room">Quad</span>
+          </div>
+          <div class="prop-footer">
+            <div>
+              <div class="prop-price-label">Starts from</div>
+              <div class="prop-price">₹11,999<span>/mo</span></div>
+            </div>
+            <button class="btn-primary" style="padding:10px 18px;font-size:13px">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card" data-aos="fade-up" data-aos-delay="200" onclick="showDetail(2)">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600&q=80" alt="Nova Residence">
+          <div class="prop-badge">Preferred by residents</div>
+          <div class="prop-rating">⭐ 4.9</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">Galactic Nova Residence</div>
+          <div class="prop-loc">📍 Vastrapur, Ahmedabad</div>
+          <div class="prop-tags">
+            <span class="prop-tag gender-female">Female</span>
+            <span class="prop-tag room">Single</span>
+            <span class="prop-tag room">Double</span>
+          </div>
+          <div class="prop-footer">
+            <div>
+              <div class="prop-price-label">Starts from</div>
+              <div class="prop-price">₹16,499<span>/mo</span></div>
+            </div>
+            <button class="btn-primary" style="padding:10px 18px;font-size:13px">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-testimonials">
+    <div data-aos="fade-up">
+      <div class="section-label" style="color:rgba(232,25,26,0.8)">Resident Stories</div>
+      <h2 class="section-title light">What our residents say.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Moving to Galactic Alpha was one of the best decisions I made. The food is exceptional, the rooms are immaculate, and the community is incredibly welcoming."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">Software Engineer @ TCS</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"As a student far from home, Galactic Living gave me the comfort and security I needed. High-speed internet and clean rooms — couldn't ask for more."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rohan Patel</div>
+            <div class="testi-role">MBA Student @ IIM-A</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The staff is unbelievably helpful and the amenities feel premium. Galactic Nova is like living in a 5-star hotel at a PG price. Absolutely love it!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Anjali Mehta</div>
+            <div class="testi-role">Graphic Designer @ Freelance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-faq">
+    <div class="faq-layout">
+      <div data-aos="fade-right">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Quick answers<br>before you visit.</h2>
+        <p style="margin-top:20px;color:var(--gray-400);font-size:14px;line-height:1.7">Still have questions? Reach us on WhatsApp or give us a call — we reply within minutes.</p>
+        <button class="btn-primary" style="margin-top:28px" onclick="navigate('contact')">Contact Us</button>
+      </div>
+      <div class="faq-list" data-aos="fade-left">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I schedule a same-day visit? <span class="faq-icon">+</span></div>
+          <div class="faq-a">Yes! Same-day visits are available between 10 AM – 7 PM. Simply call us or use the Book Visit form and we'll confirm within 30 minutes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Are meals included? <span class="faq-icon">+</span></div>
+          <div class="faq-a">Yes, all plans include chef-prepared breakfast, lunch, and dinner. We offer vegetarian and Jain meal options with weekly rotating menus.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is there a security deposit? <span class="faq-icon">+</span></div>
+          <div class="faq-a">A fully refundable security deposit of one month's rent is required at move-in. It is returned within 7 working days of your checkout.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I choose occupancy? <span class="faq-icon">+</span></div>
+          <div class="faq-a">Absolutely. We offer single, double, triple, and quad occupancy rooms. Pricing varies by occupancy type and property location.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is the minimum stay period? <span class="faq-icon">+</span></div>
+          <div class="faq-a">Our minimum stay is 1 month. We offer monthly, quarterly, and annual plans — with discounts for longer commitments.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" fill="none"/></svg></div>
+          GALACTIC <span>LIVING</span>
+        </div>
+        <p>Premium PG and hostel living designed for students, creators, and working professionals who want comfort without chaos.</p>
+        <div class="footer-socials">
+          <div class="footer-social">📸</div>
+          <div class="footer-social">💼</div>
+          <div class="footer-social">✉️</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <a onclick="navigate('properties')">Properties</a>
+        <a onclick="navigate('gallery')">Gallery</a>
+        <a onclick="navigate('about')">About</a>
+        <a onclick="navigate('contact')">Contact</a>
+        <a>Admin</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span>+91 99999 99999</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span>hello@galacticliving.com</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Ahmedabad, Gujarat</span></div>
+      </div>
+      <div class="footer-cta">
+        <h4>Move in this week</h4>
+        <p>Schedule a visit and get real-time room availability.</p>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="navigate('book')">Request Callback</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GALACTIC LIVING. ALL RIGHTS RESERVED.</span>
+      <span>DESIGNED WITH ★ IN AHMEDABAD</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ PROPERTIES PAGE ══════════════════ -->
+<div class="page" id="page-properties">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label">All Properties</div>
+      <h1 class="page-hero-title">Premium properties<br>designed for<br>everyday ease.</h1>
+      <p class="page-hero-sub">6 premium PG homes across Ahmedabad's best neighbourhoods. Pick your vibe.</p>
+    </div>
+  </div>
+  <div class="props-section">
+    <div class="props-filter">
+      <button class="filter-btn active" onclick="filterProps(this,'all')">All Properties</button>
+      <button class="filter-btn" onclick="filterProps(this,'unisex')">Unisex</button>
+      <button class="filter-btn" onclick="filterProps(this,'male')">Male</button>
+      <button class="filter-btn" onclick="filterProps(this,'female')">Female</button>
+    </div>
+    <div class="props-full-grid" id="propsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ DETAIL PAGE ══════════════════ -->
+<div class="page" id="page-detail">
+  <div class="detail-hero">
+    <button class="detail-back" onclick="navigate('properties')">← Back to Properties</button>
+    <img id="detailHeroImg" src="" alt="">
+    <div class="detail-title-bar">
+      <h1 id="detailName"></h1>
+      <p id="detailLoc"></p>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-main">
+      <!-- Gallery -->
+      <div class="detail-section">
+        <h3 class="section-title">Photo Gallery</h3>
+        <div class="gallery-thumbs" id="detailGallery"></div>
+      </div>
+      <!-- Amenities -->
+      <div class="detail-section">
+        <h3 class="section-title">Amenities</h3>
+        <div class="amenities-grid">
+          <div class="amenity-chip"><div class="icon">🍽️</div>Chef Meals</div>
+          <div class="amenity-chip"><div class="icon">⚡</div>Fast WiFi</div>
+          <div class="amenity-chip"><div class="icon">🔒</div>Security</div>
+          <div class="amenity-chip"><div class="icon">🧹</div>Housekeeping</div>
+          <div class="amenity-chip"><div class="icon">🧊</div>AC Rooms</div>
+          <div class="amenity-chip"><div class="icon">👔</div>Laundry</div>
+          <div class="amenity-chip"><div class="icon">📚</div>Study Room</div>
+          <div class="amenity-chip"><div class="icon">🏋️</div>Gym Access</div>
+        </div>
+      </div>
+      <!-- Pricing -->
+      <div class="detail-section">
+        <h3 class="section-title">Pricing Plans</h3>
+        <div class="pricing-cards" id="detailPricing"></div>
+      </div>
+      <!-- Nearby -->
+      <div class="detail-section">
+        <h3 class="section-title">Nearby Locations</h3>
+        <div class="nearby-list" id="detailNearby"></div>
+      </div>
+      <!-- Reviews -->
+      <div class="detail-section">
+        <h3 class="section-title">Reviews</h3>
+        <div class="reviews-list" id="detailReviews"></div>
+      </div>
+    </div>
+    <div class="detail-sidebar">
+      <div class="sidebar-card">
+        <h3>Book a Visit</h3>
+        <div class="price" id="sidebarPrice">₹14,999<span>/mo</span></div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Room Type</label>
+          <select>
+            <option>Single Occupancy</option>
+            <option>Double Occupancy</option>
+            <option>Triple Occupancy</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="navigate('book')">Schedule Visit →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ GALLERY PAGE ══════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label">Visual Tour</div>
+      <h1 class="page-hero-title">Life inside<br>Galactic<br>Living.</h1>
+      <p class="page-hero-sub">Take a peek into our premium spaces — rooms, common areas, kitchens, and more.</p>
+    </div>
+  </div>
+  <div class="gallery-section">
+    <div class="gallery-masonry" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-intro">
+    <div>
+      <div class="section-label">Our Story</div>
+      <h1 class="page-hero-title" style="margin-bottom:24px">We reimagined<br>hostel living<br>from scratch.</h1>
+      <p style="color:rgba(255,255,255,0.6);font-size:15px;line-height:1.8;margin-bottom:24px">Founded in 2019, Galactic Living started with a simple question: why does PG accommodation have to feel like a compromise? We believed students and young professionals deserved more — hotel-grade comfort, real community, and smart systems, all at a fair price.</p>
+      <p style="color:rgba(255,255,255,0.6);font-size:15px;line-height:1.8">Today, we operate across 6 premium properties in Ahmedabad with over 400 happy residents and growing.</p>
+    </div>
+    <div class="about-intro-img">
+      <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80" alt="About">
+    </div>
+  </div>
+
+  <div class="about-mission">
+    <div data-aos="fade-up">
+      <div class="section-label">Our Values</div>
+      <h2 class="section-title">Built on three<br>core principles.</h2>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-item" data-aos="fade-up" data-aos-delay="0">
+        <div class="mission-icon">🏆</div>
+        <h3>Quality First</h3>
+        <p>Every property is curated, every room inspected, every amenity tested. We don't compromise on the experience we deliver.</p>
+      </div>
+      <div class="mission-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="mission-icon">🤝</div>
+        <h3>Community Driven</h3>
+        <p>We foster real connections between residents. Monthly events, shared spaces, and a culture of mutual respect make Galactic feel like home.</p>
+      </div>
+      <div class="mission-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="mission-icon">🚀</div>
+        <h3>Always Innovating</h3>
+        <p>From smart locks to digital payments to AI-powered maintenance requests — we're always investing in making resident life better.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div data-aos="fade-up">
+      <div class="section-label" style="color:rgba(255,255,255,0.6)">By the Numbers</div>
+      <h2 class="section-title light">The Galactic scale.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="0">
+        <div class="stat-num" data-target="6">0</div>
+        <div class="stat-label">Premium Properties</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stat-num" data-target="400">0</div>
+        <div class="stat-label">Happy Residents</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stat-num" data-target="98">0</div>
+        <div class="stat-label">% Satisfaction Rate</div>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+        <div class="stat-num" data-target="5">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div data-aos="fade-up">
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">Meet the people<br>behind Galactic.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt=""></div>
+        <div class="team-name">Arjun Kapoor</div>
+        <div class="team-role">CEO & Founder</div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt=""></div>
+        <div class="team-name">Riya Shah</div>
+        <div class="team-role">Head of Operations</div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" alt=""></div>
+        <div class="team-name">Dev Patel</div>
+        <div class="team-role">Property Manager</div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt=""></div>
+        <div class="team-name">Kavya Nair</div>
+        <div class="team-role">Resident Experience</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div class="page" id="page-contact">
+  <div style="padding-top:70px">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="section-label" style="color:rgba(232,25,26,0.8)">Get in Touch</div>
+        <h2 class="page-hero-title" style="font-size:clamp(40px,5vw,72px);margin-bottom:40px">We're always<br>happy to talk.</h2>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 99999 99999</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>hello@galacticliving.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Ahmedabad, Gujarat — India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Mon–Sat: 9 AM – 8 PM</p>
+          </div>
+        </div>
+        <div class="contact-map"></div>
+      </div>
+      <div class="contact-form-side">
+        <div style="max-width:480px;padding-top:60px">
+          <div class="section-label">Send Message</div>
+          <h2 class="section-title" style="margin-bottom:32px">Drop us a line.</h2>
+          <form class="contact-form" onsubmit="handleContactForm(event)">
+            <input type="text" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number">
+            <select>
+              <option value="">Select Property Interest</option>
+              <option>Galactic Alpha House</option>
+              <option>Galactic Orion House</option>
+              <option>Galactic Nova Residence</option>
+              <option>Galactic Zenith Suites</option>
+              <option>Galactic Eclipse Homes</option>
+              <option>Galactic Nebula Nook</option>
+            </select>
+            <textarea placeholder="Your message or query..."></textarea>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ BOOK VISIT PAGE ══════════════════ -->
+<div class="page" id="page-book">
+  <div class="book-section" style="padding-top:70px">
+    <div class="book-left">
+      <h2>Schedule<br>Your Visit.</h2>
+      <p>Come see why over 400 residents call Galactic Living home. Our team will give you a personal tour, answer every question, and help you find your perfect room.</p>
+      <div class="book-perks">
+        <div class="book-perk"><span class="book-perk-icon">✅</span><span>Flexible visit timings — 9 AM to 9 PM</span></div>
+        <div class="book-perk"><span class="book-perk-icon">✅</span><span>Instant confirmation via WhatsApp</span></div>
+        <div class="book-perk"><span class="book-perk-icon">✅</span><span>No hidden charges or obligations</span></div>
+        <div class="book-perk"><span class="book-perk-icon">✅</span><span>Meet real residents during your visit</span></div>
+      </div>
+    </div>
+    <div class="book-right">
+      <div class="book-form-wrap">
+        <div id="bookFormContainer">
+          <h3>Book Your Visit</h3>
+          <p>Fill in your details and we'll confirm in under 30 minutes.</p>
+          <form class="book-form" onsubmit="handleBookForm(event)">
+            <div class="form-row">
+              <input type="text" placeholder="First Name" required>
+              <input type="text" placeholder="Last Name" required>
+            </div>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="email" placeholder="Email Address">
+            <select required>
+              <option value="">Choose Property</option>
+              <option>Galactic Alpha House — Navrangpura</option>
+              <option>Galactic Orion House — Gota</option>
+              <option>Galactic Nova Residence — Vastrapur</option>
+              <option>Galactic Zenith Suites — Satellite</option>
+              <option>Galactic Eclipse Homes — Bodakdev</option>
+              <option>Galactic Nebula Nook — Maninagar</option>
+            </select>
+            <div class="form-row">
+              <input type="date" required>
+              <select>
+                <option value="">Preferred Time</option>
+                <option>9:00 AM</option>
+                <option>11:00 AM</option>
+                <option>1:00 PM</option>
+                <option>3:00 PM</option>
+                <option>5:00 PM</option>
+                <option>7:00 PM</option>
+              </select>
+            </div>
+            <select>
+              <option value="">Room Type Interested In</option>
+              <option>Single Occupancy</option>
+              <option>Double Occupancy</option>
+              <option>Triple Occupancy</option>
+              <option>Quad Occupancy</option>
+            </select>
+            <textarea placeholder="Any specific requirements or questions?"></textarea>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:16px">Confirm Visit →</button>
+          </form>
+        </div>
+        <div class="success-msg" id="bookSuccess">
+          <div class="tick">🎉</div>
+          <h3>Visit Booked!</h3>
+          <p style="color:rgba(255,255,255,0.5);margin-top:12px">Our team will confirm your visit on WhatsApp within 30 minutes. We can't wait to show you around!</p>
+          <button class="btn-primary" style="margin-top:28px" onclick="navigate('properties')">Browse Properties</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+// ── PROPERTIES DATA ──
+const properties = [
+  {
+    name: 'Galactic Alpha House',
+    location: 'Navrangpura, Ahmedabad',
+    gender: 'unisex',
+    rooms: ['Single','Double','Triple'],
+    rating: 4.9,
+    price: '₹14,999',
+    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80',
+      'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700&q=80',
+      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80',
+      'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80',
+    ],
+    pricing: [{type:'Single',price:'₹14,999',desc:'1 person per room'},{type:'Double',price:'₹9,999',desc:'2 per room'},{type:'Triple',price:'₹7,499',desc:'3 per room'}],
+    nearby: [{name:'CEPT University',dist:'0.5 km'},{name:'Alpha One Mall',dist:'1.2 km'},{name:'Ahmedabad Metro',dist:'0.8 km'},{name:'ISKON Temple',dist:'2 km'}],
+    reviews: [{name:'Priya S.',stars:5,text:'Absolutely love living here. Staff is responsive and food is home-like.'},{name:'Kiran M.',stars:5,text:'Great location and super clean. The WiFi is blazing fast!'}],
+  },
+  {
+    name: 'Galactic Orion House',
+    location: 'Gota, Ahmedabad',
+    gender: 'male',
+    rooms: ['Double','Triple','Quad'],
+    rating: 4.8,
+    price: '₹11,999',
+    img: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700&q=80',
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700&q=80',
+      'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=700&q=80',
+      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80',
+    ],
+    pricing: [{type:'Double',price:'₹11,999',desc:'2 per room'},{type:'Triple',price:'₹8,499',desc:'3 per room'},{type:'Quad',price:'₹6,999',desc:'4 per room'}],
+    nearby: [{name:'Gift City',dist:'3 km'},{name:'Gandhinagar',dist:'8 km'},{name:'SG Highway',dist:'1 km'},{name:'Big Bazaar',dist:'0.8 km'}],
+    reviews: [{name:'Rohan P.',stars:5,text:'Budget-friendly without compromising on quality. Excellent value.'},{name:'Dhruv T.',stars:4,text:'Common areas are very well maintained. Gym is a big plus!'}],
+  },
+  {
+    name: 'Galactic Nova Residence',
+    location: 'Vastrapur, Ahmedabad',
+    gender: 'female',
+    rooms: ['Single','Double'],
+    rating: 4.9,
+    price: '₹16,499',
+    img: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=700&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80',
+      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80',
+      'https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=700&q=80',
+    ],
+    pricing: [{type:'Single',price:'₹16,499',desc:'1 person per room'},{type:'Double',price:'₹11,499',desc:'2 per room'}],
+    nearby: [{name:'Vastrapur Lake',dist:'0.4 km'},{name:'IIM Ahmedabad',dist:'2 km'},{name:'Gulbai Tekra',dist:'1 km'},{name:'Westside Mall',dist:'1.5 km'}],
+    reviews: [{name:'Anjali M.',stars:5,text:'Most secure PG I\'ve lived in. Great for female professionals.'},{name:'Sneha K.',stars:5,text:'The single rooms are spacious and the decor is stunning!'}],
+  },
+  {
+    name: 'Galactic Zenith Suites',
+    location: 'Satellite, Ahmedabad',
+    gender: 'unisex',
+    rooms: ['Single','Double'],
+    rating: 4.7,
+    price: '₹17,999',
+    img: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80',
+      'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=700&q=80',
+      'https://images.unsplash.com/photo-1598928636135-d146006ff4be?w=700&q=80',
+    ],
+    pricing: [{type:'Single',price:'₹17,999',desc:'1 person per room'},{type:'Double',price:'₹12,499',desc:'2 per room'}],
+    nearby: [{name:'Iskon Crossroads',dist:'0.3 km'},{name:'Jodhpur Crossroads',dist:'1 km'},{name:'Shyamal Cross Road',dist:'2 km'},{name:'D-Mart',dist:'0.7 km'}],
+    reviews: [{name:'Vikram R.',stars:5,text:'Premium experience at every corner. Zenith truly lives up to its name.'},{name:'Pooja L.',stars:4,text:'Wonderful ambiance and great common areas for networking.'}],
+  },
+  {
+    name: 'Galactic Eclipse Homes',
+    location: 'Bodakdev, Ahmedabad',
+    gender: 'male',
+    rooms: ['Single','Double','Triple'],
+    rating: 4.8,
+    price: '₹13,499',
+    img: 'https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=700&q=80',
+      'https://images.unsplash.com/photo-1618220179428-22790b461013?w=700&q=80',
+      'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=700&q=80',
+      'https://images.unsplash.com/photo-1525438160292-a4a860951216?w=700&q=80',
+    ],
+    pricing: [{type:'Single',price:'₹13,499',desc:'1 person per room'},{type:'Double',price:'₹9,499',desc:'2 per room'},{type:'Triple',price:'₹7,199',desc:'3 per room'}],
+    nearby: [{name:'SP Ring Road',dist:'1 km'},{name:'Prahlad Nagar',dist:'2 km'},{name:'Judges Bungalow',dist:'0.8 km'},{name:'Fun Republic Mall',dist:'3 km'}],
+    reviews: [{name:'Amit B.',stars:5,text:'Excellent connectivity and top notch facilities. Highly recommended.'},{name:'Raj S.',stars:4,text:'Food quality is outstanding. Feels like eating at a restaurant daily.'}],
+  },
+  {
+    name: 'Galactic Nebula Nook',
+    location: 'Maninagar, Ahmedabad',
+    gender: 'female',
+    rooms: ['Single','Double','Triple','Quad'],
+    rating: 4.6,
+    price: '₹8,999',
+    img: 'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=700&q=80',
+    imgs: [
+      'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=700&q=80',
+      'https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=700&q=80',
+      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=700&q=80',
+      'https://images.unsplash.com/photo-1566195992011-5f6313d3e9e5?w=700&q=80',
+    ],
+    pricing: [{type:'Single',price:'₹8,999',desc:'1 person per room'},{type:'Double',price:'₹6,499',desc:'2 per room'},{type:'Triple',price:'₹5,199',desc:'3 per room'},{type:'Quad',price:'₹4,499',desc:'4 per room'}],
+    nearby: [{name:'Maninagar Railway',dist:'0.4 km'},{name:'LG Hospital',dist:'1 km'},{name:'Tagore Hall',dist:'2 km'},{name:'Gujarat College',dist:'3 km'}],
+    reviews: [{name:'Meera J.',stars:5,text:'Most affordable premium PG in the city. Great for students on a budget.'},{name:'Bina P.',stars:4,text:'Clean, safe, and well managed. Perfect for girls studying nearby.'}],
+  },
+];
+
+// ── GALLERY DATA ──
+const galleryImgs = [
+  {src:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',label:'Alpha House — Living Area'},
+  {src:'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80',label:'Orion House — Common Room'},
+  {src:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80',label:'Nova — Single Room'},
+  {src:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80',label:'Zenith — Bedroom'},
+  {src:'https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=800&q=80',label:'Eclipse — Hall'},
+  {src:'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&q=80',label:'Nebula — Study Room'},
+  {src:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80',label:'Kitchen — All Properties'},
+  {src:'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=800&q=80',label:'Double Occupancy Room'},
+  {src:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80',label:'Orion — Exterior View'},
+  {src:'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800&q=80',label:'Nova — Balcony'},
+  {src:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80',label:'Zenith — Premium Suite'},
+  {src:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80',label:'Nebula — Common Lounge'},
+];
+
+// ── NAVIGATION ──
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // Nav style
+  const nav = document.getElementById('navbar');
+  const darkPages = ['home','properties','gallery','book'];
+  if (darkPages.includes(page)) {
+    nav.classList.remove('light');
+    nav.classList.remove('scrolled');
+  } else {
+    nav.classList.add('light');
+    nav.classList.remove('scrolled');
+  }
+
+  // Active link
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+
+  if (page === 'properties') renderPropsGrid(properties);
+  if (page === 'gallery') renderGallery();
+  if (page === 'about') startCounters();
+
+  AOS.refresh();
+}
+
+// ── RENDER PROPS GRID ──
+function renderPropsGrid(data) {
+  const grid = document.getElementById('propsGrid');
+  grid.innerHTML = data.map((p,i) => `
+    <div class="prop-card" onclick="showDetail(${i})">
+      <div class="prop-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="prop-badge">Preferred by residents</div>
+        <div class="prop-rating">⭐ ${p.rating}</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc">📍 ${p.location}</div>
+        <div class="prop-tags">
+          <span class="prop-tag gender-${p.gender}">${p.gender.charAt(0).toUpperCase()+p.gender.slice(1)}</span>
+          ${p.rooms.map(r=>`<span class="prop-tag room">${r}</span>`).join('')}
+        </div>
+        <div class="prop-footer">
+          <div>
+            <div class="prop-price-label">Starts from</div>
+            <div class="prop-price">${p.price}<span>/mo</span></div>
+          </div>
+          <button class="btn-primary" style="padding:10px 18px;font-size:13px">View Details</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── FILTER PROPS ──
+function filterProps(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = filter === 'all' ? properties : properties.filter(p => p.gender === filter);
+  renderPropsGrid(filtered);
+}
+
+// ── SHOW DETAIL ──
+function showDetail(idx) {
+  const p = properties[idx];
+  document.getElementById('detailHeroImg').src = p.img;
+  document.getElementById('detailName').textContent = p.name;
+  document.getElementById('detailLoc').textContent = '📍 ' + p.location;
+  document.getElementById('sidebarPrice').innerHTML = p.price + '<span>/mo</span>';
+
+  // Gallery thumbs
+  document.getElementById('detailGallery').innerHTML = p.imgs.map(img => `
+    <div class="gallery-thumb" onclick="openLightbox('${img}')">
+      <img src="${img}" alt="" loading="lazy">
+    </div>
+  `).join('');
+
+  // Pricing
+  document.getElementById('detailPricing').innerHTML = p.pricing.map((pr,i) => `
+    <div class="pricing-card${i===0?' selected':''}" onclick="this.parentNode.querySelectorAll('.pricing-card').forEach(c=>c.classList.remove('selected'));this.classList.add('selected')">
+      <h4>${pr.type}</h4>
+      <div class="price">${pr.price}<span>/mo</span></div>
+      <p>${pr.desc}</p>
+    </div>
+  `).join('');
+
+  // Nearby
+  document.getElementById('detailNearby').innerHTML = p.nearby.map(n => `
+    <div class="nearby-item">
+      <span class="name">📍 ${n.name}</span>
+      <span class="dist">${n.dist}</span>
+    </div>
+  `).join('');
+
+  // Reviews
+  document.getElementById('detailReviews').innerHTML = p.reviews.map(r => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-name">${r.name}</div>
+        <div class="review-stars">${'★'.repeat(r.stars)}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>
+  `).join('');
+
+  navigate('detail');
+}
+
+// ── GALLERY ──
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = galleryImgs.map(img => `
+    <div class="gallery-item" onclick="openLightbox('${img.src}')">
+      <img src="${img.src}" alt="${img.label}" loading="lazy">
+      <div class="gallery-overlay"><span>${img.label}</span></div>
+    </div>
+  `).join('');
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+// ── FAQ ──
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  el.classList.toggle('open');
+  ans.classList.toggle('open');
+}
+
+// ── FORMS ──
+function handleContactForm(e) {
+  e.preventDefault();
+  e.target.innerHTML = '<div style="text-align:center;padding:40px 0"><div style="font-size:48px;margin-bottom:16px">✅</div><h3 style="font-size:24px;font-weight:700;margin-bottom:8px">Message Sent!</h3><p style="color:var(--gray-400)">We\'ll get back to you within 24 hours.</p></div>';
+}
+
+function handleBookForm(e) {
+  e.preventDefault();
+  document.getElementById('bookFormContainer').style.display = 'none';
+  const s = document.getElementById('bookSuccess');
+  s.style.display = 'block';
+}
+
+// ── COUNTER ──
+function startCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 60;
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target + (target === 98 ? '%' : '+'); clearInterval(interval); }
+      else el.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+    }, 30);
+  });
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  const activePage = document.querySelector('.page.active')?.id;
+  if (activePage === 'page-home' || activePage === 'page-properties' || activePage === 'page-gallery') {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+    nav.classList.remove('light');
+  }
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx - 5 + 'px';
+  cursor.style.top = my - 5 + 'px';
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) *.15;
+  ring.style.left = rx - 18 + 'px';
+  ring.style.top = ry - 18 + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ── AOS ──
+AOS.init({ duration: 700, once: true, offset: 60 });
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    // Set initial nav state
+    const nav = document.getElementById('navbar');
+    nav.classList.remove('light');
+  }, 2000);
+});
+</script>
+</body>
+</html>
